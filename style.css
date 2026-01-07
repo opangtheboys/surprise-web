@@ -1,0 +1,111 @@
+body {
+  margin: 0;
+  height: 100vh;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  font-family: 'Poppins', sans-serif;
+  background: linear-gradient(135deg, #ffdee9, #b5fffc);
+  overflow: hidden;
+  transition: background 0.5s ease;
+}
+
+body.love-bg {
+  background: linear-gradient(135deg, #ff9a9e, #fad0c4);
+}
+
+.container {
+  text-align: center;
+  z-index: 1;
+  position: relative;
+}
+
+h1 {
+  font-family: 'Sacramento', cursive;
+  font-size: 4rem;
+  color: #ff4d6d;
+  margin-bottom: 40px;
+  transition: transform 0.3s ease;
+}
+
+button {
+  padding: 15px 40px;
+  font-size: 1.5rem;
+  border: none;
+  border-radius: 12px;
+  background-color: #ff6f91;
+  color: #fff;
+  cursor: pointer;
+  transition: all 0.3s ease;
+  box-shadow: 0 5px 20px rgba(0,0,0,0.2);
+}
+
+/* tombol berdenyut saat hover */
+button:hover {
+  animation: pulse 1s infinite;
+}
+
+@keyframes pulse {
+  0% { transform: scale(1); }
+  50% { transform: scale(1.1); }
+  100% { transform: scale(1); }
+}
+
+.love-message {
+  font-family: 'Sacramento', cursive;
+  font-size: 4rem;
+  color: #ff4d6d;
+  display: none;
+  animation: appear 0.7s ease forwards;
+}
+
+.extra-message {
+  font-family: 'Poppins', sans-serif;
+  font-size: 2rem;
+  color: #ff4d6d;
+  margin-top: 20px;
+  display: none;
+  animation: fadein 1s ease forwards;
+}
+
+@keyframes appear {
+  0% {opacity:0; transform: scale(0.8);}
+  100% {opacity:1; transform: scale(1);}
+}
+
+@keyframes fadein {
+  0% {opacity:0;}
+  100% {opacity:1;}
+}
+
+/* hati jatuh */
+.heart {
+  position: absolute;
+  top: -50px;
+  user-select: none;
+  pointer-events: none;
+  animation: fall linear forwards;
+}
+
+@keyframes fall {
+  0% {transform: translateY(0) rotate(0deg);}
+  100% {transform: translateY(100vh) rotate(360deg); opacity:0;}
+}
+
+/* sparkle / bintang */
+.sparkle {
+  position: absolute;
+  width: 5px;
+  height: 5px;
+  background: #fff;
+  border-radius: 50%;
+  opacity: 0.8;
+  animation: sparkle 1.5s linear forwards;
+}
+
+@keyframes sparkle {
+  0% {opacity: 0.8; transform: scale(1);}
+  50% {opacity: 1; transform: scale(1.5);}
+  100% {opacity:0; transform: scale(0);}
+}
+
